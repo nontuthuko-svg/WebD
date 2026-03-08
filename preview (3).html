@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Math Restaurant</title>
+
+<style>
+/* BASE STYLES */
+html { scroll-behavior: smooth; font-family: 'Helvetica Neue', Arial, sans-serif; }
+body { margin: 0; background: #121212; color: white; overflow-x: hidden; }
+h1,h2,h3 { margin: 0; }
+button { cursor: pointer; transition: all 0.3s ease; }
+
+/* NAVIGATION */
+nav { background:#222; padding:10px; text-align:center; position:sticky; top:0; z-index:100; box-shadow:0 4px 10px rgba(0,0,0,0.5); }
+nav a { color:white; margin:15px; text-decoration:none; font-weight:bold; transition:0.3s; }
+nav a:hover { color:#d4af37; transform:scale(1.05); }
+
+/* HERO SECTION WITH CHAMPAGNE BUBBLES */
+.hero-video-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+.hero-video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  min-width: 100%;
+  min-height: 100%;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  filter: brightness(0.45);
+  z-index: 1;
+}
+.hero-overlay {
+  position: relative;
+  z-index: 4;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  text-shadow: 2px 2px 12px rgba(0,0,0,0.7);
+  padding: 20px;
+}
+.hero-overlay h1 { font-size: 60px; letter-spacing: 3px; margin-bottom: 20px; opacity:0; transform:translateY(-20px); }
+.hero-overlay p { font-size: 22px; opacity:0; transform:translateY(-20px); }
+.particles-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+
+/* SECTIONS */
+section { padding:80px 20px; text-align:center; opacity:0; transform:translateY(30px); transition: all 1s ease; }
+h2 { margin-bottom:40px; letter-spacing:1px; }
+
+/* MENU GRID */
+.menu-grid, .gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:25px; }
+.menu-card, .gallery img { border-radius:12px; box-shadow:0 6px 15px rgba(0,0,0,0.4); transition: transform 0.5s, box-shadow 0.5s, filter 0.5s; }
+.menu-card:hover, .gallery img:hover { transform: translateY(-8px) scale(1.02); box-shadow:0 12px 25px rgba(0,0,0,0.6); filter: brightness(1.1); }
+
+/* FLIP CARDS FOR DRINKS */
+.flip-container { display:flex; justify-content:center; gap:30px; flex-wrap:wrap; margin-top:40px; }
+.flip-card { width:200px; height:150px; perspective:1000px; margin:auto; }
+.flip-inner { position:relative; width:100%; height:100%; transition:transform 0.6s; transform-style:preserve-3d; }
+.flip-card:hover .flip-inner { transform:rotateY(180deg); }
+.flip-front, .flip-back { position:absolute; width:100%; height:100%; backface-visibility:hidden; border-radius:10px; display:flex; align-items:center; justify-content:center; padding:10px; box-shadow:0 4px 12px rgba(0,0,0,0.3); font-weight:bold; text-align:center; }
+.flip-front { background:#b8966d; color:white; font-size:16px; }
+.flip-back { background:#2a2a2a; transform:rotateY(180deg); color:white; font-size:14px; }
+
+/* RESERVATION */
+.reservation { max-width:450px; margin:auto; background:#1f1f1f; padding:35px; border-radius:12px; box-shadow:0 6px 20px rgba(0,0,0,0.5); }
+input, select { width:100%; padding:12px; margin:10px 0; border:1px solid #444; border-radius:5px; background:#2a2a2a; color:white; }
+button { background:#b8966d; border:none; padding:14px; color:white; width:100%; font-size:16px; border-radius:6px; transition:0.3s; }
+button:hover { background:#a57f54; transform:scale(1.03); }
+
+/* REVIEWS */
+.review { background:#1f1f1f; padding:22px; border-radius:12px; margin:20px auto; max-width:500px; box-shadow:0 6px 15px rgba(0,0,0,0.5); }
+
+/* CONTACT */
+#contact p { margin:5px; font-size:16px; }
+
+/* ABOUT US */
+#about p { max-width:750px; margin:auto; line-height:1.6; font-size:16px; }
+
+/* FOOTER */
+footer { text-align:center; padding:20px; background:#222; color:white; }
+
+/* RESPONSIVE */
+@media (max-width:768px) { .flip-card{ width:150px; height:120px; font-size:14px; } .hero-overlay h1{ font-size:40px;} .hero-overlay p{font-size:18px;} }
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<div class="hero-video-container">
+  <video autoplay muted loop playsinline class="hero-video">
+    <source src="restaurant-hero.mp4" type="video/mp4">
+  </video>
+  <canvas id="hero-particles" class="particles-canvas"></canvas>
+  <div class="hero-overlay">
+    <h1>Math Restaurant</h1>
+    <p>Fine Dining • Elegant Atmosphere • Exceptional Cuisine</p>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+<a href="#about">About Us</a>
+<a href="#menu">Menu</a>
+<a href="#drinks">Drinks</a>
+<a href="#gallery">Gallery</a>
+<a href="#reservation">Reservations</a>
+<a href="#contact">Contact</a>
+<a href="#reviews">Reviews</a>
+</nav>
+
+<!-- ABOUT -->
+<section id="about">
+<h2>About Us</h2>
+<p>Math Restaurant has been serving Cape Town with elegance and passion since 2010. Our mission is to provide a warm, refined dining experience combining fresh, locally sourced ingredients with creative culinary techniques. We pride ourselves on attentive service, exquisite dishes, and an ambiance that blends comfort with sophistication.</p>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+<h2>Signature Dishes</h2>
+<div class="menu-grid">
+<div class="menu-card"><h3>Grilled Ribeye Steak</h3><p>Premium ribeye grilled to perfection.</p><p>Wine Pairing: Cabernet Sauvignon</p></div>
+<div class="menu-card"><h3>Seared Salmon</h3><p>Atlantic salmon with lemon butter sauce.</p><p>Wine Pairing: Chardonnay</p></div>
+<div class="menu-card"><h3>Truffle Mushroom Pasta</h3><p>Fresh pasta with truffle cream sauce.</p><p>Wine Pairing: Pinot Noir</p></div>
+<div class="menu-card"><h3>Garden Burrata Salad</h3><p>Fresh seasonal greens with burrata cheese.</p><p>Wine Pairing: Sauvignon Blanc</p></div>
+<div class="menu-card"><h3>Lobster Thermidor</h3><p>Classic French lobster dish with creamy sauce.</p><p>Wine Pairing: Chardonnay</p></div>
+<div class="menu-card"><h3>Chocolate Lava Cake</h3><p>Molten chocolate cake with vanilla ice cream.</p></div>
+</div>
+<a href="menu.pdf" download><button style="margin-top:30px;width:220px;">Download Full Menu</button></a>
+</section>
+
+<!-- DRINKS -->
+<section id="drinks">
+<h2>Drinks Menu</h2>
+<p>Explore our selection of cocktails, mixers, hot beverages, and milkshakes.</p>
+<div class="flip-container">
+<div class="flip-card"><div class="flip-inner"><div class="flip-front">Soda Water</div><div class="flip-back">Classic soda water. Refreshing!</div></div></div>
+<div class="flip-card"><div class="flip-inner"><div class="flip-front">Tonic Water</div><div class="flip-back">Perfect for cocktails or on its own.</div></div></div>
+<div class="flip-card"><div class="flip-inner"><div class="flip-front">Mojito</div><div class="flip-back">Rum, mint, lime & sugar. Classic Cuban cocktail.</div></div></div>
+<div class="flip-card"><div class="flip-inner"><div class="flip-front">Martini</div><div class="flip-back">Gin or vodka, with dry vermouth.</div></div></div>
+<div class="flip-card"><div class="flip-inner"><div class="flip-front">Espresso</div><div class="flip-back">Rich and bold espresso shot.</div></div></div>
+<div class="flip-card"><div class="flip-inner"><div class="flip-front">Hot Chocolate</div><div class="flip-back">Creamy, decadent hot chocolate with whipped cream.</div></div></div>
+<div class="flip-card"><div class="flip-inner"><div class="flip-front">Chocolate Fudge</div><div class="flip-back">Thick and creamy chocolate milkshake.</div></div></div>
+<div class="flip-card"><div class="flip-inner"><div class="flip-front">Strawberry Delight</div><div class="flip-back">Fresh strawberries blended into a smooth milkshake.</div></div></div>
+</div>
+<a href="drinks-menu.pdf" download><button style="margin-top:30px;width:220px;">Download Full Drinks Menu</button></a>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+<h2>Restaurant Gallery</h2>
+<div class="gallery">
+<img src="restaurant1.jpg" alt="Restaurant Interior">
+<img src="restaurant2.jpg" alt="Restaurant Mural">
+<img src="dish1.jpg" alt="Dish 1">
+<img src="dish2.jpg" alt="Dish 2">
+<img src="dish3.jpg" alt="Dish 3">
+<img src="dish4.jpg" alt="Dish 4">
+</div>
+</section>
+
+<!-- RESERVATIONS -->
+<section id="reservation">
+<h2>Reserve Your Table</h2>
+<div class="reservation">
+<input type="text" placeholder="Full Name">
+<input type="email" placeholder="Email">
+<input type="date">
+<input type="time">
+<select>
+<option>Guests</option>
+<option>1</option>
+<option>2</option>
+<option>3</option>
+<option>4</option>
+<option>5+</option>
+</select>
+<button onclick="reserve()">Check Availability</button>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<h2>Contact Us</h2>
+<p>📍 Address: 123 Sandown St, Cape Town, South Africa</p>
+<p>📞 Phone: +27 70 361 6188</p>
+<p>✉️ Email: reservations@mathrestaurant.co.za</p>
+<p>Follow us: <a href="#">Instagram</a> | <a href="#">Facebook</a></p>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+<h2>Guest Reviews</h2>
+<div class="review">⭐️⭐️⭐️⭐️⭐️ <br>"Exceptional service and delicious food."</div>
+<div class="review">⭐️⭐️⭐️⭐️⭐️ <br>"A beautiful atmosphere for a perfect evening."</div>
+</section>
+
+<!-- MUSIC -->
+<section>
+<h2>Dining Ambience</h2>
+<audio autoplay loop controls>
+<source src="restaurant-music.mp3" type="audio/mpeg">
+</audio>
+</section>
+
+<footer>
+<p>© 2026 Math Restaurant</p>
+</footer>
+
+<script>
+// RESERVATION ALERT
+function reserve(){ alert("Thank you! Your reservation request has been sent."); }
+
+// CHAMPAGNE-LIKE BUBBLES PARTICLE EFFECT
+const canvas = document.getElementById('hero-particles');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+class Bubble { constructor(){this.reset();} reset(){this.x=Math.random()*canvas.width; this.y=canvas.height+Math.random()*200; this.size=Math.random()*3+1; this.speedY=Math.random()*1+0.5; this.opacity=Math.random()*0.4+0.3;} update(){this.y-=this.speedY; if(this.y<-10)this.reset();} draw(){ctx.fillStyle=`rgba(255,255,255,${this.opacity})`; ctx.beginPath(); ctx.arc(this.x,this.y,this.size,0,Math.PI*2); ctx.fill();}}
+const bubbles=[]; for(let i=0;i<120;i++){bubbles.push(new Bubble());}
+function animateBubbles(){ ctx.clearRect(0,0,canvas.width,canvas.height); bubbles.forEach(b=>{b.update();b.draw();}); requestAnimationFrame(animateBubbles);}
+animateBubbles();
+window.addEventListener('resize',()=>{canvas.width=window.innerWidth; canvas.height=window.innerHeight;});
+
+// SCROLL FADE-IN ANIMATION
+const faders = document.querySelectorAll('section, .menu-card, .flip-card, .gallery img, .review, .hero-overlay h1, .hero-overlay p');
+const appearOptions = { threshold:0.1, rootMargin:"0px 0px -50px 0px" };
+const appearOnScroll = new IntersectionObserver(function(entries, observer){
+  entries.forEach(entry => { if(entry.isIntersecting){ entry.target.style.opacity='1'; entry.target.style.transform='translateY(0)'; observer.unobserve(entry.target); }});
+}, appearOptions);
+
+faders.forEach(fader => appearOnScroll.observe(fader));
+</script>
+
+</body>
+</html>
